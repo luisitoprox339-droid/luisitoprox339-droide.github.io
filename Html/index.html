@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebrator</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Librería para renderizar fórmulas matemáticas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1 class="title">Welcome Algebrator</h1>
+        <p id="currentTime"></p>
+        <p class="subtitle">Tu rincón web para dominar el álgebra sin instalar nada.</p>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('formulas')">Ver Fórmulas</button>
+        <button class="tab-btn" onclick="switchTab('ejercicios')">Practicar Ejercicios</button>
+    </nav>
+
+    <main class="container">
+        <!-- SECCIÓN DE FÓRMULAS -->
+        <section id="formulas" class="tab-content active">
+            <h2>Fórmulas Esenciales</h2>
+            <div class="formula-card">
+                <h3>Binomio al Cuadrado</h3>
+                <div class="math-expr" id="formula1">(a + b)^2 = a^2 + 2ab + b^2</div>
+            </div>
+            <div class="formula-card">
+                <h3>Diferencia de Cuadrados</h3>
+                <div class="math-expr" id="formula2">a^2 - b^2 = (a - b)(a + b)</div>
+            </div>
+            <div class="formula-card">
+                <h3>Fórmula General Cuadrática</h3>
+                <div class="math-expr" id="formula3">x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}</div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE EJERCICIOS -->
+        <section id="ejercicios" class="tab-content">
+            <h2>Práctica de Álgebra</h2>
+            <div class="exercise-card">
+                <p>Resuelve la siguiente ecuación para <span class="highlight">x</span>:</p>
+                <div id="problem-display" class="math-expr">Cargando problema...</div>
+                
+                <div class="input-group">
+                    <label for="user-answer">Tu respuesta (x = ):</label>
+                    <input type="number" id="user-answer" placeholder="Ej. 5">
+                </div>
+                
+                <button class="btn-check" onclick="checkAnswer()">Verificar Respuesta</button>
+                <button class="btn-next" onclick="generateProblem()">Siguiente Problema</button>
+                
+                <p id="feedback" class="feedback"></p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
